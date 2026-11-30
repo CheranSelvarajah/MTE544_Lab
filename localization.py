@@ -72,9 +72,9 @@ class localization(Node):
             
             # TODO PART 5 Put the Q and R matrices
             # that you conclude from lab Three
-            Q=np.eye(6)
-            R=np.eye(4)
-            P=np.eye(6)
+            Q=np.eye(6) * 0.9
+            R=np.eye(4) * 0.5
+            P=np.eye(6) * 0.5
                         
             self.kf=kalman_filter(P,Q,R, x)
             
@@ -108,7 +108,7 @@ class localization(Node):
                     euler_from_quaternion(pose_msg.pose.pose.orientation),
                     pose_msg.header.stamp]
         
-        #self.loc_logger.log_values([self.pose[0], self.pose[1], self.pose[2], Time.from_msg(self.pose[3]).nanoseconds])
+        self.loc_logger.log_values([self.pose[0], self.pose[1], self.pose[2], Time.from_msg(self.pose[3]).nanoseconds])
 
         
     def getPose(self):
