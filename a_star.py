@@ -2,7 +2,8 @@ import numpy as np
 import matplotlib.pyplot as plt
 from math import sqrt
 
-HEURISTIC = 'm'  # Change this to select the heuristic
+HEURISTIC = 'e'  # Change this to select the heuristic
+print(HEURISTIC)
 
 class Node:
     """
