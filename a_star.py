@@ -64,7 +64,7 @@ def search(maze, start, end):
         :return:
     """
 
-    # TODO PART 4 Create start and end node with initized values for g, h and f
+    # DONE PART 4 Create start and end node with initized values for g, h and f
     # Use None as parent if not defined
     start_node = Node(None, start)
     start_node.g = 0
@@ -100,7 +100,7 @@ def search(maze, start, end):
     outer_iterations = 0
     max_iterations = (len(maze) // 2) ** 10
 
-    # TODO PART 4 what squares do we search . serarch movement is left-right-top-bottom
+    # DONE PART 4 what squares do we search . serarch movement is left-right-top-bottom
     # (4 or 8 movements) from every positon
     move = [[0, 1],  # go up
             [-1, 0],  # go left
@@ -128,7 +128,7 @@ def search(maze, start, end):
                 c) if child in yet_to_visit dict then ignore it
                 d) else move the child to yet_to_visit dict
     """
-    # TODO PART 4 find maze has got how many rows and columns
+    # DONE PART 4 find maze has got how many rows and columns
     no_rows, no_columns = np.shape(maze)
 
     # Loop until you find the end
@@ -166,10 +166,10 @@ def search(maze, start, end):
 
         for new_position in move:
 
-            # TODO PART 4 Get node position
+            # DONE PART 4 Get node position
             node_position = (current_node.position[0] + new_position[0], current_node.position[1] + new_position[1])
 
-            # TODO PART 4 Make sure within range (check if within maze boundary)
+            # DONE PART 4 Make sure within range (check if within maze boundary)
             if (node_position[0] < 0 or node_position[0] >= no_rows or node_position[1] < 0 or node_position[1] >= no_columns):
                 continue
 
@@ -187,11 +187,11 @@ def search(maze, start, end):
 
         for child in children:
 
-            # TODO PART 4 Child is on the visited dict (use get method to check if child is in visited dict, if not found then default value is False)
+            # DONE PART 4 Child is on the visited dict (use get method to check if child is in visited dict, if not found then default value is False)
             if (visited_dict.get(child.position, False)):
                 continue
 
-            # TODO PART 4 Create the f, g, and h values
+            # DONE PART 4 Create the f, g, and h values
             dx = abs(child.position[0] - current_node.position[0])
             dy = abs(child.position[1] - current_node.position[1])
             child.g = current_node.g + sqrt(dx**2 + dy**2)
