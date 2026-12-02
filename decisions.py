@@ -57,7 +57,7 @@ class decision_maker(Node):
         
         elif motion_type==TRAJECTORY_PLANNER:
             # TODO PART 5 Put the gains that you concluded from lab 2
-            self.controller=trajectoryController(klp=0.2, klv=0.2, kap=0.45, kav=0.2)      
+            self.controller=trajectoryController(klp=0.2, klv=0.5, kli=0.01, kap=0.4, kav=0.75, kai=0.01)      
             self.planner=planner(TRAJECTORY_PLANNER)
         
         else:
